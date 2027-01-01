@@ -8,8 +8,6 @@ and stores short-lived task results.
 
 from __future__ import annotations
 
-import ssl
-
 from celery import Celery
 from celery.signals import worker_init, worker_shutdown
 
@@ -68,8 +66,6 @@ def create_celery_app(redis_url: str | None = None) -> Celery:
         },
         # Task results are transient. Application state lives in PostgreSQL.
         result_expires=3600,
-        broker_use_ssl={"ssl_cert_reqs": ssl.CERT_REQUIRED},
-        redis_backend_use_ssl={"ssl_cert_reqs": ssl.CERT_REQUIRED},
         beat_schedule={
             "recover-resume-parsing-jobs": {
                 "task": RESUME_PARSING_RECOVERY_TASK,
