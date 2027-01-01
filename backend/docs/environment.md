@@ -14,7 +14,7 @@ These must be set; the app will fail to start or behave incorrectly without them
 
 | Variable | Description | Example / Notes |
 |----------|-------------|-----------------|
-| `DATABASE_URL` | PostgreSQL connection string. With Compose, `postgresql://northline:northline@db:5432/northline`; managed providers and local installs work too. `postgresql://`, `postgres://` and `postgresql+psycopg://` are all accepted (normalized at startup). | `postgresql://northline:northline@db:5432/northline` |
+| `DATABASE_URL` | PostgreSQL connection string. With Compose, `postgresql://Jobmate:Jobmate@db:5432/Jobmate`; managed providers and local installs work too. `postgresql://`, `postgres://` and `postgresql+psycopg://` are all accepted (normalized at startup). | `postgresql://Jobmate:Jobmate@db:5432/Jobmate` |
 | `REDIS_URL` | Celery broker + result backend. Compose default `redis://redis:6379/0`. | `rediss://default:pass@host:6379/0` |
 | `GROQ_API_KEY` | Groq API key (primary LLM). | `gsk_...` |
 | `JWT_SECRET_KEY` | HS256 signing key for JWTs. Generate: `openssl rand -hex 32`. | 64 hex chars |
@@ -31,7 +31,7 @@ These have sensible defaults but can be overridden.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `APP_NAME` | `"NorthLine"` | App display name |
+| `APP_NAME` | `"Jobmate"` | App display name |
 | `APP_VERSION` | `"1.0.0"` | Version string |
 | `DEBUG` | `False` | Enable debug mode |
 | `HOST` | `"0.0.0.0"` | Server bind host |
@@ -67,7 +67,7 @@ cp .env.example .env
 Minimum required for local dev:
 
 ```env
-DATABASE_URL=postgresql://northline:northline@db:5432/northline
+DATABASE_URL=postgresql://Jobmate:Jobmate@db:5432/Jobmate
 REDIS_URL=redis://redis:6379/0
 GROQ_API_KEY=gsk_...
 JWT_SECRET_KEY=your-local-secret-change-in-production

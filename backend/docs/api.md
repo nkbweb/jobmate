@@ -1,6 +1,6 @@
 # API Reference
 
-NorthLine backend exposes a FastAPI JSON API under `/api/v1`. All endpoints
+Jobmate backend exposes a FastAPI JSON API under `/api/v1`. All endpoints
 require authentication via a Bearer JWT token (except auth, health, and Gmail
 public routes). Responses use snake_case field names matching Pydantic models.
 

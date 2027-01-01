@@ -8,6 +8,8 @@ and stores short-lived task results.
 
 from __future__ import annotations
 
+import ssl
+
 from celery import Celery
 from celery.signals import worker_init, worker_shutdown
 

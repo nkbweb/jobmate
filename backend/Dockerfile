@@ -1,8 +1,8 @@
-# Northline Backend — Docker image
+# Jobmate Backend — Docker image
 # Runs both the FastAPI API and the Celery worker from the same image:
-#   docker build -t northline-backend .
-#   docker run --env-file .env -p 8000:8000 northline-backend            # API
-#   docker run --env-file .env northline-backend \
+#   docker build -t Jobmate-backend .
+#   docker run --env-file .env -p 8000:8000 Jobmate-backend            # API
+#   docker run --env-file .env Jobmate-backend \
 #     celery -A app.workers.celery_app:celery_app worker --pool=solo
 #
 # The worker command also works without the full path because this image sets

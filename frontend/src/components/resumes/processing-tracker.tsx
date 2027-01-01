@@ -303,7 +303,7 @@ export function ProcessingTracker({
         {allDone && (
           <p className="flex items-center gap-2 text-sm text-slate-700">
             <Check size={15} className="text-teal-600" aria-hidden="true" />
-            Resume analyzed. Here are the jobs Northline found for you.
+            Resume analyzed. Here are the jobs Jobmate found for you.
           </p>
         )}
 

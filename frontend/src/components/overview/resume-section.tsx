@@ -75,7 +75,7 @@ export function ResumeSection({
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
             Parsing turns your resume into a structured dossier and starts job discovery. Once
-            processed, Northline keeps evaluating new openings against your profile.
+            processed, Jobmate keeps evaluating new openings against your profile.
           </p>
           {onUploadClick ? (
             <button
@@ -103,7 +103,7 @@ export function ResumeSection({
         </div>
 
         <div className="md:max-w-xs">
-          <p className="text-xs font-medium text-slate-500">What Northline extracts</p>
+          <p className="text-xs font-medium text-slate-500">What Jobmate extracts</p>
           <ul className="mt-3 flex flex-col gap-2">
             {EXTRACTION_SIGNALS.map((signal) => (
               <li key={signal} className="flex items-start gap-2 text-[13px] text-slate-700">

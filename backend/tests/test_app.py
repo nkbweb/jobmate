@@ -4,7 +4,7 @@ from app.main import app
 
 
 def test_app_metadata_title():
-    assert app.title == "NorthLine"
+    assert app.title == "Jobmate"
 
 
 def test_app_metadata_version():

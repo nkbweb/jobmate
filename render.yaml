@@ -7,10 +7,10 @@
 # (`backend/Dockerfile`); only the start command differs.
 
 envVarGroups:
-  - name: northline-backend-env
+  - name: Jobmate-backend-env
     envVars:
       - key: APP_NAME
-        value: Northline
+        value: Jobmate
       - key: APP_VERSION
         value: 1.0.0
       - key: DEBUG
@@ -48,7 +48,7 @@ envVarGroups:
 
 services:
   - type: web
-    name: northline-api
+    name: Jobmate-api
     runtime: docker
     plan: starter
     region: oregon
@@ -58,10 +58,10 @@ services:
     healthCheckPath: /api/v1/health
     autoDeploy: true
     envVars:
-      - fromGroup: northline-backend-env
+      - fromGroup: Jobmate-backend-env
 
   - type: worker
-    name: northline-worker
+    name: Jobmate-worker
     runtime: docker
     plan: starter
     region: oregon
@@ -72,10 +72,10 @@ services:
       celery -A app.workers.celery_app:celery_app worker --pool=solo --loglevel=info
     autoDeploy: true
     envVars:
-      - fromGroup: northline-backend-env
+      - fromGroup: Jobmate-backend-env
 
   - type: worker
-    name: northline-beat
+    name: Jobmate-beat
     runtime: docker
     plan: starter
     region: oregon
@@ -85,4 +85,4 @@ services:
     dockerCommand: celery -A app.workers.celery_app:celery_app beat --loglevel=info
     autoDeploy: true
     envVars:
-      - fromGroup: northline-backend-env
+      - fromGroup: Jobmate-backend-env

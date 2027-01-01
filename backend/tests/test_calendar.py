@@ -132,10 +132,10 @@ def test_authorization_url_requests_calendar_events_scope():
 
 def test_calendar_redirect_uri_includes_api_prefix_once(monkeypatch):
     monkeypatch.setattr(
-        settings, "gmail_redirect_uri", "https://northline-prcx.onrender.com/api/v1/gmail/callback"
+        settings, "gmail_redirect_uri", "https://Jobmate-prcx.onrender.com/api/v1/gmail/callback"
     )
 
-    assert calendar_redirect_uri() == "https://northline-prcx.onrender.com/api/v1/calendar/callback"
+    assert calendar_redirect_uri() == "https://Jobmate-prcx.onrender.com/api/v1/calendar/callback"
 
 
 def test_connect_reuses_existing_gmail_grant():

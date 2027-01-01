@@ -31,7 +31,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             </h1>
 
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-slate-700">
-              Northline parses your experience into a structured dossier, continuously scans
+              Jobmate parses your experience into a structured dossier, continuously scans
               verified sources, and ranks every opening by real skill alignment.
             </p>
 

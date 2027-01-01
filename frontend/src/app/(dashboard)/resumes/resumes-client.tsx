@@ -112,7 +112,7 @@ export default function ResumesClient() {
             My Resumes
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
-            Upload resumes and expand any row to see what Northline extracted.
+            Upload resumes and expand any row to see what Jobmate extracted.
           </p>
         </div>
         {hasResumes && (

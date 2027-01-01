@@ -1,6 +1,6 @@
 # Deployment
 
-Northline's backend is two processes built from **one Docker image**:
+Jobmate's backend is two processes built from **one Docker image**:
 the FastAPI API and the Celery worker/beat. The default deployment is
 **fully self-contained**: `backend/docker-compose.yml` runs PostgreSQL
 (`pgvector/pgvector:pg16`) and Redis alongside the API, with persistent
@@ -34,7 +34,7 @@ worker and beat.
 
 | Variable | Required | Notes |
 |----------|----------|-------|
-| `DATABASE_URL` | yes | PostgreSQL connection string. With Compose, `postgresql://northline:northline@db:5432/northline`. Also accepts `postgres://` / `postgresql+psycopg://` (normalized automatically). Prefer a pooler host on port `6543` for serverless/managed deploys. |
+| `DATABASE_URL` | yes | PostgreSQL connection string. With Compose, `postgresql://Jobmate:Jobmate@db:5432/Jobmate`. Also accepts `postgres://` / `postgresql+psycopg://` (normalized automatically). Prefer a pooler host on port `6543` for serverless/managed deploys. |
 | `REDIS_URL` | yes | Celery broker + result backend. Compose default `redis://redis:6379/0`; use `rediss://` with TLS for managed Redis. |
 | `GROQ_API_KEY` | yes | AI parsing, discovery queries, matching, email extraction, cover letters. |
 | `GROQ_MODEL` | no | Default `openai/gpt-oss-120b`. |
@@ -64,17 +64,17 @@ Individual containers from the same image (point `DATABASE_URL`/`REDIS_URL` at
 external services):
 
 ```bash
-docker build -t northline-backend .
+docker build -t Jobmate-backend .
 
 # API
-docker run --env-file .env -p 8000:8000 northline-backend
+docker run --env-file .env -p 8000:8000 Jobmate-backend
 
 # Worker
-docker run --env-file .env northline-backend \
+docker run --env-file .env Jobmate-backend \
   celery -A app.workers.celery_app:celery_app worker --pool=solo --loglevel=info
 
 # Beat
-docker run --env-file .env northline-backend \
+docker run --env-file .env Jobmate-backend \
   celery -A app.workers.celery_app:celery_app beat --loglevel=info
 ```
 
@@ -83,11 +83,11 @@ docker run --env-file .env northline-backend \
 Commit `render.yaml`, then in Render choose **New → Blueprint** and connect the
 repository. It creates:
 
-- `northline-api` — Docker web service, health check `/api/v1/health`
-- `northline-worker` — Docker worker running the Celery worker command
-- `northline-beat` — Docker worker running Celery beat
+- `Jobmate-api` — Docker web service, health check `/api/v1/health`
+- `Jobmate-worker` — Docker worker running the Celery worker command
+- `Jobmate-beat` — Docker worker running Celery beat
 
-All three use `backend/Dockerfile` and the `northline-backend-env` shared
+All three use `backend/Dockerfile` and the `Jobmate-backend-env` shared
 environment group. Fill the `sync: false` values once in that group.
 
 ## Option C — Any Docker host / Kubernetes / Fly

@@ -1,6 +1,6 @@
 """Read/write Google Calendar events for a connected user.
 
-Only the events Northline created (tracked by ``google_event_id``) are ever
+Only the events Jobmate created (tracked by ``google_event_id``) are ever
 touched. Local rows in ``calendar_events`` are the source of truth: a Calendar
 API failure surfaces as an error and the local row is rolled back.
 """

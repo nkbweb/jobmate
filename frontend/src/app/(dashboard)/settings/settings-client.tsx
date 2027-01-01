@@ -196,7 +196,7 @@ export default function SettingsClient() {
     try {
       await apiRequest<null>("/api/v1/gmail/connection", { method: "DELETE" });
       setConnection({ connected: false, scope: null, connected_at: null, revoked_at: null });
-      setNotice("Gmail disconnected. Northline no longer has access to your mailbox.");
+      setNotice("Gmail disconnected. Jobmate no longer has access to your mailbox.");
     } catch (error) {
       setActionError(errorMessage(error, "Couldn't disconnect Gmail."));
     } finally {
@@ -213,7 +213,7 @@ export default function SettingsClient() {
           Settings
         </h1>
         <p className="mt-1 text-sm text-slate-800">
-          Connect your job sources and control how Northline imports opportunities.
+          Connect your job sources and control how Jobmate imports opportunities.
         </p>
       </header>
 
@@ -280,7 +280,7 @@ export default function SettingsClient() {
             <div className="mt-4 flex flex-1 flex-col">
               <p className="text-xs text-slate-600">
                 {connection.connected
-                  ? `Connected ${formatDate(connection.connected_at)}. Northline only reads the last 30 days of job-related email.`
+                  ? `Connected ${formatDate(connection.connected_at)}. Jobmate only reads the last 30 days of job-related email.`
                   : connection.revoked_at
                     ? `Google revoked access on ${formatDate(connection.revoked_at)}. Reconnect to resume importing.`
                     : "Not connected. Connect Gmail to import job emails."}

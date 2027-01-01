@@ -1,4 +1,4 @@
-const TOKEN_KEY = "northline_access_token";
+const TOKEN_KEY = "Jobmate_access_token";
 
 /** sessionStorage in the browser; null during SSR or when storage is unavailable (e.g. blocked in private mode). */
 function getStorage(): Storage | null {

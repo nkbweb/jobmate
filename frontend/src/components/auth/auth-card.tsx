@@ -94,7 +94,7 @@ export function AuthCard({ initialMode }: { initialMode: AuthMode }) {
           <p className="mt-1.5 text-sm text-slate-800">
             {mode === "login"
               ? "Sign in to access your resume dossiers and matches."
-              : "Set up your Northline workspace in seconds."}
+              : "Set up your Jobmate workspace in seconds."}
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export function AuthCard({ initialMode }: { initialMode: AuthMode }) {
           <Lock size={12} className="text-teal-700" aria-hidden="true" />
           Encrypted session
         </span>
-        <span className="font-medium text-slate-700">Northline</span>
+        <span className="font-medium text-slate-700">Jobmate</span>
       </div>
       </div>
     </>

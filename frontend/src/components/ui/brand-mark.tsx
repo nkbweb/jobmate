@@ -8,12 +8,12 @@ export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="northline-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <linearGradient id="Jobmate-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#0F766E" />
           <stop offset="100%" stopColor="#0D9488" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill="url(#northline-grad)" />
+      <rect width="32" height="32" rx="9" fill="url(#Jobmate-grad)" />
       <path
         d="M10 22V10L22 22V10"
         stroke="#FFFFFF"

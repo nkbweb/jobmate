@@ -2,7 +2,7 @@
 
 Every query filters by ``user_id``; events always belong to one of the caller's
 own applications. Google is only touched after an explicit create/update/delete
-request; the local row is the source of truth for what Northline shows.
+request; the local row is the source of truth for what Jobmate shows.
 """
 
 from __future__ import annotations

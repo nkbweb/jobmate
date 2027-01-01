@@ -1,6 +1,6 @@
 # Architecture
 
-NorthLine is an AI-powered job search and application assistant built around a
+Jobmate is an AI-powered job search and application assistant built around a
 FastAPI web service, Celery workers, PostgreSQL (with `pgvector`), Redis, and
 Groq LLMs. Below is a high-level view of the system components and data flows.
 
@@ -271,7 +271,7 @@ Upload PDF ──▶ DB rows (resumes + resume_files) PENDING
 | `GMAIL_REDIRECT_URI` | OAuth callback URI | `http://localhost:8000/api/v1/gmail/callback` |
 | `FRONTEND_URL` | OAuth callback redirect target | `http://localhost:3000` |
 | `CORS_ORIGINS` | Allowed frontend origins | `["http://localhost:3000"]` |
-| `APP_NAME`, `APP_VERSION` | App metadata | `"NorthLine"` / `"1.0.0"` |
+| `APP_NAME`, `APP_VERSION` | App metadata | `"Jobmate"` / `"1.0.0"` |
 | `discovery_max_queries`, `discovery_max_pages` | Provider API caps | `4`, `3` |
 | `gmail_sync_days`, `gmail_sync_max_messages` | Mailbox scan limits | `30`, `100` |
 

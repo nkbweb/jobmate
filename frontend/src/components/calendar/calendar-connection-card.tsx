@@ -76,7 +76,7 @@ export function CalendarConnectionCard() {
   async function disconnect() {
     if (
       !window.confirm(
-        "Disconnect Google Calendar? Upcoming events stay in Northline, but new ones won't be added to your calendar.",
+        "Disconnect Google Calendar? Upcoming events stay in Jobmate, but new ones won't be added to your calendar.",
       )
     ) {
       return;

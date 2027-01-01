@@ -4,8 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Northline | Job Intelligence",
-    template: "%s | Northline",
+    default: "Jobmate | Job Intelligence",
+    template: "%s | Jobmate",
   },
   description:
     "An AI-powered job intelligence and career research platform.",

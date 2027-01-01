@@ -1,10 +1,10 @@
-# NorthLine Backend
+# Jobmate Backend
 
 AI-powered job search and application assistant — FastAPI + Celery + PostgreSQL.
 
 ## Overview
 
-NorthLine helps job seekers discover, evaluate, and track job opportunities. It combines:
+Jobmate helps job seekers discover, evaluate, and track job opportunities. It combines:
 
 - **Resume parsing** — PDF/DOCX upload → structured skills/experience via Groq LLM
 - **Job discovery** — Multi-provider search (Himalayas, Jobicy, Gmail alerts) → normalized listings

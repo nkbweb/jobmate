@@ -199,7 +199,7 @@ class GmailOAuthService:
     def disconnect(self, user_id: str) -> None:
         """Revoke the stored refresh token at Google, then delete the connection.
 
-        Deleting the local row is what actually removes Northline's access; the
+        Deleting the local row is what actually removes Jobmate's access; the
         Google revoke call is best effort and only aborts the request when Google
         is unreachable, so the user can retry without losing the stored token.
         """

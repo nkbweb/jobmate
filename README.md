@@ -1,10 +1,10 @@
-# Northline
+# Jobmate
 
-AI-powered job intelligence and application management platform — a Next.js frontend on a FastAPI backend. Northline parses your resume, discovers and scores real job listings, ingests job-alert email from Gmail, tracks applications end to end, drafts cover letters grounded in your resume, and schedules interviews and follow-ups in Google Calendar.
+AI-powered job intelligence and application management platform — a Next.js frontend on a FastAPI backend. Jobmate parses your resume, discovers and scores real job listings, ingests job-alert email from Gmail, tracks applications end to end, drafts cover letters grounded in your resume, and schedules interviews and follow-ups in Google Calendar.
 
-- **Web app:** [https://northline-amber.vercel.app](https://northline-amber.vercel.app)
-- **API docs:** [https://northline-prcx.onrender.com/docs](https://northline-prcx.onrender.com/docs)
-- **Source:** [GitHub Repository](https://github.com/nk-bhardwaj/northline)
+- **Web app:** [https://Jobmate-amber.vercel.app](https://Jobmate-amber.vercel.app)
+- **API docs:** [https://Jobmate-prcx.onrender.com/docs](https://Jobmate-prcx.onrender.com/docs)
+- **Source:** [GitHub Repository](https://github.com/nk-bhardwaj/Jobmate)
 
 ---
 
@@ -316,7 +316,7 @@ Migrations `001`-`011` cover auth, resumes, parsing, discovery, match details, G
 - JWT bearer auth on every protected route; all resource queries filter by `user_id`, and cross-user access returns 404 rather than leaking existence.
 - Argon2id password hashing; secrets come from the environment and are never committed.
 - Google refresh tokens encrypted at rest with Fernet; access tokens are never persisted or logged; OAuth `state` is a short-lived signed JWT bound to the purpose.
-- Gmail is **read-only** (`gmail.readonly`): Northline never sends, edits, or deletes mail.
+- Gmail is **read-only** (`gmail.readonly`): Jobmate never sends, edits, or deletes mail.
 - Calendar events are written only on explicit create/update/delete requests, and only for applications the user owns.
 - Resume uploads validate MIME type, extension, size, and magic bytes; file bytes are served only through authenticated, owner-scoped API routes.
 - AI generation is grounded in resume evidence; prompts forbid inventing experience, and cover-letter generation refuses when there is no evidence.
@@ -327,7 +327,7 @@ Migrations `001`-`011` cover auth, resumes, parsing, discovery, match details, G
 ## Project structure
 
 ```text
-northline/
+Jobmate/
 ├── backend/
 │   ├── app/
 │   │   ├── api/v1/            # Versioned router + health endpoints
@@ -441,7 +441,7 @@ The pytest suite covers auth, resume upload/parsing/storage, discovery and provi
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection string (Compose default `postgresql://northline:northline@db:5432/northline`) |
+| `DATABASE_URL` | PostgreSQL connection string (Compose default `postgresql://Jobmate:Jobmate@db:5432/Jobmate`) |
 | `REDIS_URL` | Celery broker and result backend (Compose default `redis://redis:6379/0`) |
 | `GROQ_API_KEY`, `GROQ_MODEL` | AI parsing, matching, extraction, letters |
 | `JWT_SECRET_KEY`, `JWT_ALGORITHM`, `JWT_EXPIRE_MINUTES` | Authentication tokens |
@@ -464,9 +464,9 @@ Resume files are stored in PostgreSQL (`resume_files`), so no object-storage con
 
 ## Deployment
 
-- **Frontend:** Vercel — [https://northline-amber.vercel.app](https://northline-amber.vercel.app)
-- **API:** Render — [https://northline-prcx.onrender.com](https://northline-prcx.onrender.com)
-- **API docs:** [https://northline-prcx.onrender.com/docs](https://northline-prcx.onrender.com/docs)
+- **Frontend:** Vercel — [https://Jobmate-amber.vercel.app](https://Jobmate-amber.vercel.app)
+- **API:** Render — [https://Jobmate-prcx.onrender.com](https://Jobmate-prcx.onrender.com)
+- **API docs:** [https://Jobmate-prcx.onrender.com/docs](https://Jobmate-prcx.onrender.com/docs)
 
 For deployed Google OAuth, register these redirect URIs (they are derived from `GMAIL_REDIRECT_URI`):
 
@@ -490,12 +490,12 @@ docker compose up --build          # db + redis + API :8000 + worker + beat
 Individual containers from the same image:
 
 ```bash
-docker build -t northline-backend .
+docker build -t Jobmate-backend .
 
-docker run --env-file .env -p 8000:8000 northline-backend                    # API
-docker run --env-file .env northline-backend \
+docker run --env-file .env -p 8000:8000 Jobmate-backend                    # API
+docker run --env-file .env Jobmate-backend \
   celery -A app.workers.celery_app:celery_app worker --pool=solo             # Worker
-docker run --env-file .env northline-backend \
+docker run --env-file .env Jobmate-backend \
   celery -A app.workers.celery_app:celery_app beat                           # Beat
 ```
 

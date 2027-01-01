@@ -53,8 +53,8 @@ export function GmailPrompt() {
           </h2>
           <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-slate-700">
             {revoked
-              ? "Northline can't read your inbox until you reconnect. Job search still works without it."
-              : "You can keep using Northline as-is. Connecting Gmail is optional — it reads job alerts and recruiter emails from your inbox to find roles early. It never sends, edits, or deletes email."}
+              ? "Jobmate can't read your inbox until you reconnect. Job search still works without it."
+              : "You can keep using Jobmate as-is. Connecting Gmail is optional — it reads job alerts and recruiter emails from your inbox to find roles early. It never sends, edits, or deletes email."}
           </p>
         </div>
       </div>

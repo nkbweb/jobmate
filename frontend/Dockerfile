@@ -1,7 +1,7 @@
-# Northline Frontend — Docker image (Next.js standalone output).
+# Jobmate Frontend — Docker image (Next.js standalone output).
 #
 # NEXT_PUBLIC_* is inlined at build time, so the API URL is a build argument:
-#   docker build --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 -t northline-frontend .
+#   docker build --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 -t Jobmate-frontend .
 # In docker compose it is supplied by the `frontend` service.
 
 FROM node:22-alpine AS deps
